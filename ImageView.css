@@ -1,0 +1,84 @@
+/* src/css/ImageView.css */
+
+.image-view {
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  align-items: flex-start;
+  flex-wrap: wrap; /* <-- THÊM DÒNG NÀY */
+  gap: 30px;
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.image-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  max-width: 48%; /* <-- Giữ nguyên, rất tốt cho lưới 2x2 */
+}
+
+.selected-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Thêm chút bóng cho ảnh đẹp hơn */
+}
+
+.dropzone {
+  margin: 20px;
+  height: 100%;
+}
+
+/* === SỬA MÔ TẢ ẢNH === */
+.image-caption {
+  font-family: 'Raleway', sans-serif; /* Đổi sang Raleway cho đồng bộ */
+  font-size: 16px;
+  font-weight: bold; /* Đậm hơn một chút cho dễ đọc */
+  color: #333;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* === SỬA NÚT DOWNLOAD (STYLED GIỐNG NÚT HOME/UPLOAD) === */
+.button-download {
+  /* Màu sắc */
+  background-color: #28a745; /* Giữ màu xanh lá đặc trưng của nút Download */
+  color: white;
+  
+  /* Font chữ đồng bộ */
+  font-family: 'Raleway', sans-serif;
+  font-weight: bold;
+  text-decoration: none; /* Bỏ gạch chân của thẻ a */
+  
+  /* Hình dáng viên thuốc */
+  display: inline-block; /* Để nhận margin và transform */
+  padding: 12px 35px;    /* Kích thước giống nút Upload */
+  border-radius: 50px;   /* Bo tròn hoàn toàn */
+  border: none;
+  
+  margin-top: 15px;
+  cursor: pointer;
+  
+  /* Hiệu ứng bóng đổ mặc định */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease; /* Chuyển động mượt mà */
+}
+
+/* Hiệu ứng khi di chuột vào (Hover) */
+.button-download:hover {
+  background-color: #218838;   /* Màu xanh đậm hơn chút */
+  transform: translateY(-3px); /* Nổi lên trên */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3); /* Bóng đổ sâu hơn */
+}
+
+/* Hiệu ứng khi bấm (Active) */
+.button-download:active {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
